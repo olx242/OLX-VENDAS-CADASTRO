@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin - Chave PIX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo img {
+            height: 60px;
+        }
+        
+        .card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            border: 2px solid #e9ecef;
+        }
+        
+        h1 {
+            color: #6E2FE6;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #6c757d;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            resize: vertical;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #6E2FE6;
+        }
+        
+        .btn {
+            background: #6E2FE6;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .btn:hover {
+            background: #5a25cc;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(110, 47, 230, 0.3);
+        }
+        
+        .btn-success {
+            background: #28a745;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .current-key {
+            background: #e7f3ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .key-display {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 12px;
+            border: 1px solid #dee2e6;
+        }
+        
+        .instructions {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .instructions h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ol {
+            margin-left: 20px;
+            color: #856404;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        .login-section {
+            display: block;
+        }
+        
+        .admin-section {
+            display: none;
+        }
+        
+        .password-info {
+            font-size: 12px;
+            color: #6c757d;
+            margin-top: 5px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <img src="https://logopng.com.br/logos/olx-104.png" alt="OLX">
+        </div>
+        
+        <!-- SEÇÃO DE LOGIN -->
+        <div id="loginSection" class="login-section">
+            <h1>Acesso Restrito</h1>
+            <p class="subtitle">Digite a senha para acessar o painel administrativo</p>
+            
+            <div class="card">
+                <div id="loginAlert" class="alert"></div>
+                
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> Senha de Acesso
+                    </label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        placeholder="Digite a senha"
+                        required
+                    >
+                    <div class="password-info">
+                        Senha padrão: admin123 (você pode alterar no código)
+                    </div>
+                </div>
+                
+                <button id="loginBtn" class="btn">
+                    <i class="fas fa-sign-in-alt"></i> Acessar Painel
+                </button>
+            </div>
+        </div>
+        
+        <!-- SEÇÃO ADMINISTRATIVA -->
+        <div id="adminSection" class="admin-section">
+            <h1>Painel Administrativo</h1>
+            <p class="subtitle">Gerencie a chave PIX da sua página de pagamento</p>
+            
+            <div class="card">
+                <div id="alert" class="alert"></div>
+                
+                <div class="form-group">
+                    <label for="paymentKey">
+                        <i class="fas fa-key"></i> Chave PIX
+                    </label>
+                    <textarea 
+                        id="paymentKey" 
+                        placeholder="Cole aqui sua chave PIX completa (ex: 00020101021226880014br.gov.bcb.pix...)"
+                        required
+                    ></textarea>
+                </div>
+                
+                <button id="saveBtn" class="btn">
+                    <i class="fas fa-save"></i> Salvar Chave PIX
+                </button>
+                
+                <div id="currentKey" class="current-key">
+                    <h3><i class="fas fa-check-circle"></i> Chave Atual Configurada</h3>
+                    <div class="key-display" id="currentKeyDisplay"></div>
+                    <button id="copyBtn" class="btn btn-success" style="margin-top: 10px;">
+                        <i class="fas fa-copy"></i> Copiar Chave
+                    </button>
+                </div>
+                
+                <button id="logoutBtn" class="btn" style="background: #6c757d; margin-top: 15px;">
+                    <i class="fas fa-sign-out-alt"></i> Sair do Painel
+                </button>
+            </div>
+            
+            <div class="instructions">
+                <h3><i class="fas fa-info-circle"></i> Como usar:</h3>
+                <ol>
+                    <li>Cole sua chave PIX no campo acima</li>
+                    <li>Clique em "Salvar Chave PIX"</li>
+                    <li>Acesse sua página de pagamento para testar</li>
+                    <li>Quando quiser trocar, volte aqui e repita o processo</li>
+                </ol>
+                
+                <h3 style="margin-top: 15px;"><i class="fas fa-shield-alt"></i> Segurança:</h3>
+                <ul style="margin-left: 20px; color: #856404;">
+                    <li>Mantenha a senha em segredo</li>
+                    <li>Não compartilhe este link</li>
+                    <li>Sempre clique em "Sair" ao terminar</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================================================
+        // 🔐 CONFIGURAÇÃO DE SENHA - EDITE AQUI!
+        // ==================================================
+        const ADMIN_PASSWORD = "admin123"; // MUDE ESTA SENHA!
+        // ==================================================
+        
+        // Elementos
+        const loginSection = document.getElementById('loginSection');
+        const adminSection = document.getElementById('adminSection');
+        const passwordInput = document.getElementById('password');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginAlert = document.getElementById('loginAlert');
+        const paymentKeyInput = document.getElementById('paymentKey');
+        const saveBtn = document.getElementById('saveBtn');
+        const alertDiv = document.getElementById('alert');
+        const currentKeyDiv = document.getElementById('currentKey');
+        const currentKeyDisplay = document.getElementById('currentKeyDisplay');
+        const copyBtn = document.getElementById('copyBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        
+        // Verificar se já está logado
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = sessionStorage.getItem('adminLoggedIn');
+            if (isLoggedIn === 'true') {
+                showAdminSection();
+            }
+        });
+        
+        // Login
+        loginBtn.addEventListener('click', function() {
+            const password = passwordInput.value.trim();
+            
+            if (!password) {
+                showLoginAlert('Digite a senha de acesso.', 'error');
+                return;
+            }
+            
+            if (password === ADMIN_PASSWORD) {
+                sessionStorage.setItem('adminLoggedIn', 'true');
+                showAdminSection();
+                showLoginAlert('Acesso concedido!', 'success');
+            } else {
+                showLoginAlert('Senha incorreta. Tente novamente.', 'error');
+                passwordInput.value = '';
+                passwordInput.focus();
+            }
+        });
+        
+        // Enter para login
+        passwordInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                loginBtn.click();
+            }
+        });
+        
+        // Mostrar seção administrativa
+        function showAdminSection() {
+            loginSection.style.display = 'none';
+            adminSection.style.display = 'block';
+            loadSavedKey();
+        }
+        
+        // Carregar chave salva
+        function loadSavedKey() {
+            // Tenta carregar do banco
+            fetch('/.netlify/functions/get-pix-key')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.key) {
+                        paymentKeyInput.value = data.key;
+                        currentKeyDisplay.textContent = data.key;
+                        currentKeyDiv.style.display = 'block';
+                    }
+                })
+                .catch(error => {
+                    console.error('Erro ao carregar chave:', error);
+                    // Fallback para localStorage
+                    const savedKey = localStorage.getItem('olxPaymentKey');
+                    if (savedKey) {
+                        paymentKeyInput.value = savedKey;
+                        currentKeyDisplay.textContent = savedKey;
+                        currentKeyDiv.style.display = 'block';
+                    }
+                });
+        }
+        
+        // Salvar chave - VERSÃO ATUALIZADA
+        saveBtn.addEventListener('click', async function() {
+            const key = paymentKeyInput.value.trim();
+            
+            if (!key) {
+                showAlert('Por favor, cole uma chave PIX válida.', 'error');
+                return;
+            }
+            
+            // Validar formato básico da chave PIX
+            if (!key.startsWith('000201')) {
+                showAlert('A chave PIX parece estar em um formato inválido. Verifique se copiou corretamente.', 'error');
+                return;
+            }
+
+            try {
+                // Salvar no banco de dados via função serverless
+                const response = await fetch('/.netlify/functions/save-pix-key', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ key: key })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.error || 'Erro ao salvar');
+                }
+
+                // Atualizar interface
+                currentKeyDisplay.textContent = key;
+                currentKeyDiv.style.display = 'block';
+                
+                showAlert('✅ Chave PIX salva com sucesso! Todas as páginas agora usarão esta chave.', 'success');
+            } catch (error) {
+                console.error('Erro:', error);
+                showAlert('❌ Erro ao salvar a chave PIX: ' + error.message, 'error');
+            }
+        });
+        
+        // Copiar chave
+        copyBtn.addEventListener('click', function() {
+            const keyText = currentKeyDisplay.textContent;
+            
+            navigator.clipboard.writeText(keyText).then(() => {
+                showAlert('Chave copiada para a área de transferência!', 'success');
+            }).catch(err => {
+                showAlert('Erro ao copiar a chave.', 'error');
+            });
+        });
+        
+        // Logout
+        logoutBtn.addEventListener('click', function() {
+            sessionStorage.removeItem('adminLoggedIn');
+            adminSection.style.display = 'none';
+            loginSection.style.display = 'block';
+            passwordInput.value = '';
+            showLoginAlert('Você saiu do painel administrativo.', 'success');
+        });
+        
+        // Mostrar alerta no login
+        function showLoginAlert(message, type) {
+            loginAlert.textContent = message;
+            loginAlert.className = 'alert';
+            
+            if (type === 'success') {
+                loginAlert.classList.add('alert-success');
+            } else {
+                loginAlert.classList.add('alert-error');
+            }
+            
+            loginAlert.style.display = 'block';
+            
+            setTimeout(() => {
+                loginAlert.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Mostrar alerta no admin
+        function showAlert(message, type) {
+            alertDiv.textContent = message;
+            alertDiv.className = 'alert';
+            
+            if (type === 'success') {
+                alertDiv.classList.add('alert-success');
+            } else {
+                alertDiv.classList.add('alert-error');
+            }
+            
+            alertDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                alertDiv.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

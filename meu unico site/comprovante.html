@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ANEXAR COMPROVANTE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #FFFFFF;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        #top-banner {
+            background-color: #6E2FE6;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            font-size: 1.125rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 0 0 1rem 1rem;
+            width: 100%;
+            max-width: 640px;
+            box-sizing: border-box;
+            box-shadow: 0 4px 12px rgba(110, 47, 230, 0.5);
+            margin-bottom: 0;
+        }
+        #top-banner span {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            margin-left: 0;
+            font-weight: 700;
+        }
+        #top-banner span i {
+            display: none;
+        }
+        #top-banner button {
+            background-color: #FF8100;
+            color: white;
+            padding: 0.5rem 1.75rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            font-size: 1.125rem;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(255, 129, 0, 0.6);
+            border: none;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+        #top-banner button:hover {
+            background-color: #e06f00;
+            transform: scale(1.05);
+        }
+        .container {
+            background: white;
+            padding: 2rem 2rem 2rem 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            max-width: 640px;
+            width: 100%;
+            box-sizing: border-box;
+            margin: 0;
+            border: 1px solid #f0f0f0;
+            flex: 1;
+        }
+        h1 {
+            color: #6E2FE6;
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin: 0.5rem 0 1rem 0;
+            display: block;
+            text-align: center;
+        }
+        p.center-text {
+            text-align: center;
+        }
+        h1 i {
+            display: none;
+        }
+        p.center-text {
+            font-size: 1.125rem;
+            color: #000000;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+        .upload-section {
+            text-align: center;
+            padding-top: 0;
+        }
+        .upload-section p {
+            font-weight: 700;
+            color: #6E2FE6;
+            margin-bottom: 1rem;
+            font-size: 1.125rem;
+        }
+        .image {
+            margin-top: 1.5rem;
+            max-width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 4px 12px rgba(110, 47, 230, 0.2);
+        }
+        /* Botão WhatsApp */
+        .whatsapp-button {
+            background-color: #25D366;
+            color: white;
+            border: none;
+            border-radius: 9999px;
+            cursor: pointer;
+            padding: 1rem 2rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-top: 1.5rem;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            width: 100%;
+            max-width: 300px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            text-decoration: none;
+            box-shadow: 0 6px 14px rgba(37, 211, 102, 0.6);
+        }
+        .whatsapp-button:hover {
+            background-color: #128C7E;
+            transform: scale(1.05);
+            color: white;
+        }
+        .whatsapp-button i {
+            margin-right: 0.5rem;
+        }
+        /* Área de upload */
+        .upload-area {
+            border: 2px dashed #6E2FE6;
+            border-radius: 1rem;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            background-color: #f9f7ff;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .upload-area:hover {
+            background-color: #f0ebff;
+            border-color: #5a25c7;
+        }
+        .upload-area i {
+            font-size: 3rem;
+            color: #6E2FE6;
+            margin-bottom: 1rem;
+        }
+        .upload-area p {
+            color: #6E2FE6;
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+        .upload-area span {
+            color: #888;
+            font-size: 0.9rem;
+        }
+        #file-input {
+            display: none;
+        }
+        .upload-button {
+            background-color: #6E2FE6;
+            color: white;
+            border: none;
+            border-radius: 0.75rem;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: background-color 0.3s ease;
+        }
+        .upload-button:hover {
+            background-color: #5a25c7;
+        }
+        
+        /* BOTÃO ENVIAR COMPROVANTE */
+        .submit-button {
+            background-color: #10B981;
+            color: white;
+            border: none;
+            border-radius: 0.75rem;
+            padding: 1rem 2rem;
+            font-weight: 700;
+            font-size: 1.125rem;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            width: 100%;
+            max-width: 300px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 6px 14px rgba(16, 185, 129, 0.6);
+        }
+        .submit-button:hover {
+            background-color: #059669;
+            transform: scale(1.05);
+        }
+        .submit-button:disabled {
+            background-color: #9CA3AF;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .file-preview {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            background-color: #f0f0f0;
+            display: none;
+        }
+        .file-preview.show {
+            display: block;
+        }
+        .file-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .file-name {
+            font-weight: 600;
+            color: #333;
+        }
+        .file-remove {
+            color: #ff4444;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        /* Quadrado de confirmação */
+        .confirmation-box {
+            background: linear-gradient(135deg, #10B981, #059669);
+            color: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            margin: 2rem 0;
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+            border: 3px solid #34D399;
+            display: none;
+        }
+        
+        .confirmation-box.show {
+            display: block;
+            animation: fadeInUp 0.5s ease-out;
+        }
+        
+        .confirmation-box i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #FFFFFF;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .confirmation-box h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .confirmation-box p {
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+            color: white;
+            font-weight: 500;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #ffffff;
+            color: #333333;
+            width: 100%;
+            margin-top: 2rem;
+            padding: 2rem 1rem;
+            border-top: 1px solid #e0e0e0;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            text-align: left;
+        }
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 1.5rem;
+            padding: 0 1rem;
+        }
+        .footer-section h3 {
+            color: #6E2FE6;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        .footer-links a {
+            color: #666666;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+        .footer-links a:hover {
+            color: #6E2FE6;
+        }
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e0e0e0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #888888;
+        }
+        .footer-bottom p {
+            margin: 0.25rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div id="top-banner" role="banner" aria-label="Venda com parcelamento e receba à vista com a garantia da OLX">
+        <span><i class="fas fa-tag"></i> Venda com parcelamento e receba à vista com a garantia da OLX</span>
+        <button type="button" aria-label="Aproveite a oferta">Aproveite <i class="fas fa-arrow-right ml-2"></i></button>
+    </div>
+    
+    <div class="container" role="main" aria-label="Formulário de envio de comprovante">
+        <h1>Anexe Seu Comprovante</h1>
+        
+        <p class="center-text">Após o envio do comprovante de pagamento, nossa equipe realizará uma análise breve para validar a transação. Assim que o pagamento for confirmado, tanto o valor da venda, quanto o reembolso serão processados e liberados imediatamente na sua conta bancária cadastrada. Este processo é realizado de forma rápida, garantindo que você tenha acesso aos valores o quanto antes.</p>
+        
+        <!-- Quadrado de confirmação (inicialmente escondido) -->
+        <div class="confirmation-box" id="confirmation-box">
+            <i class="fas fa-check-circle"></i>
+            <h2>Comprovante recebido com sucesso!</h2>
+            <p>Para um atendimento mais rápido, solicitamos que nos envie o comprovante pelo WhatsApp</p>
+            <p>e faça a liberação dos valores.</p>
+            <p id="redirect-timer" class="text-sm mt-4">Redirecionando para o WhatsApp em <span id="countdown">3</span> segundos...</p>
+        </div>
+        
+        <!-- Seção para anexar comprovante -->
+        <div class="upload-section">
+            <p>COMPROVANTE DE PAGAMENTO :</p>
+            
+            <div class="upload-area" id="upload-area">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p>Anexe o seu comprovante aqui</p>
+                <button class="upload-button" id="browse-button">Selecionar arquivo</button>
+                <input type="file" id="file-input" accept="image/*,.pdf">
+            </div>
+            
+            <div class="file-preview" id="file-preview">
+                <div class="file-info">
+                    <span class="file-name" id="file-name">Nenhum arquivo selecionado</span>
+                    <span class="file-remove" id="file-remove"><i class="fas fa-times"></i></span>
+                </div>
+            </div>
+            
+            <!-- BOTÃO ENVIAR COMPROVANTE -->
+            <button class="submit-button" id="submit-button" disabled>
+                <i class="fas fa-paper-plane mr-2"></i>Enviar Comprovante
+            </button>
+            
+            <p>Ou clique no botão abaixo para enviar seu comprovante via WhatsApp</p>
+            
+            <a href="https://wa.me/5517997019827?text=Olá,%20gostaria%20de%20enviar%20meu%20comprovante%20de%20pagamento" class="whatsapp-button" id="whatsapp-btn">
+                <i class="fab fa-whatsapp"></i> Enviar via WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Sobre a OLX</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Como funciona</a></li>
+                    <li><a href="#">App OLX</a></li>
+                    <li><a href="#">Blog OLX</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Vender na OLX</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Como anunciar</a></li>
+                    <li><a href="#">Dicas de vendas</a></li>
+                    <li><a href="#">Planos e preços</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Ajuda e Suporte</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Central de Ajuda</a></li>
+                    <li><a href="#">Perguntas Frequentes</a></li>
+                    <li><a href="#">Fale Conosco</a></li>
+                </ul>
+                
+                <h3 style="margin-top: 1.5rem;">Dicas de segurança</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Como comprar com segurança</a></li>
+                    <li><a href="#">Como vender com segurança</a></li>
+                    <li><a href="#">Dicas de pagamento</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Termos de uso</a></li>
+                    <li><a href="#">Política de privacidade</a></li>
+                    <li><a href="#">Propriedade intelectual</a></li>
+                </ul>
+                
+                <h3 style="margin-top: 1.5rem;">Grupo OLX</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Empresas do grupo</a></li>
+                    <li><a href="#">Investidores</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© Bom Negócio Atividades de Internet Ltda.</p>
+            <p>Rua do Catete, 359, Flamengo - 22220-001 - Rio de Janeiro, RJ</p>
+            <p>CNPJ: 17.204.944/0001-83</p>
+        </div>
+    </footer>
+
+    <script>
+        // Elementos da área de upload
+        const uploadArea = document.getElementById('upload-area');
+        const fileInput = document.getElementById('file-input');
+        const browseButton = document.getElementById('browse-button');
+        const filePreview = document.getElementById('file-preview');
+        const fileName = document.getElementById('file-name');
+        const fileRemove = document.getElementById('file-remove');
+        const submitButton = document.getElementById('submit-button');
+        const confirmationBox = document.getElementById('confirmation-box');
+        const countdownElement = document.getElementById('countdown');
+        
+        // Configurar eventos para a área de upload
+        browseButton.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        fileInput.addEventListener('change', handleFileSelect);
+        
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.backgroundColor = '#f0ebff';
+            uploadArea.style.borderColor = '#5a25c7';
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.style.backgroundColor = '#f9f7ff';
+            uploadArea.style.borderColor = '#6E2FE6';
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.backgroundColor = '#f9f7ff';
+            uploadArea.style.borderColor = '#6E2FE6';
+            
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                handleFileSelect();
+            }
+        });
+        
+        fileRemove.addEventListener('click', () => {
+            fileInput.value = '';
+            filePreview.classList.remove('show');
+            fileName.textContent = 'Nenhum arquivo selecionado';
+            submitButton.disabled = true;
+        });
+        
+        // Evento para o botão ENVIAR COMPROVANTE
+        submitButton.addEventListener('click', function() {
+            // Mostrar o quadrado de confirmação
+            confirmationBox.classList.add('show');
+            // Rolar a página para mostrar o quadrado de confirmação
+            confirmationBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Iniciar contagem regressiva para WhatsApp
+            startCountdown();
+        });
+        
+        function handleFileSelect() {
+            if (fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+                fileName.textContent = file.name;
+                filePreview.classList.add('show');
+                // Habilitar o botão de enviar
+                submitButton.disabled = false;
+            }
+        }
+        
+        function startCountdown() {
+            let countdown = 3;
+            countdownElement.textContent = countdown;
+            
+            const countdownInterval = setInterval(() => {
+                countdown--;
+                countdownElement.textContent = countdown;
+                
+                if (countdown <= 0) {
+                    clearInterval(countdownInterval);
+                    // Redirecionar para o WhatsApp
+                    window.location.href = 'https://wa.me/5517997019827?text=Olá,%20gostaria%20de%20enviar%20meu%20comprovante%20de%20pagamento';
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

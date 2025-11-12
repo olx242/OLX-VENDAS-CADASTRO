@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OLX Taxa Liberação</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #FFFFFF;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 2rem 1rem 2rem 1rem;
+            box-sizing: border-box;
+        }
+        
+        #page-wrapper {
+            background-color: white;
+            border-radius: 1rem;
+            max-width: 640px;
+            width: 100%;
+            padding: 2rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            box-sizing: border-box;
+            position: relative;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .top-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            background-color: #6E2FE6;
+            color: white;
+            padding: 0.2rem 2rem;
+            text-align: center;
+            background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20'%3E%3Cg fill='%239C92AC' fill-opacity='0.05' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='3'/%3E%3Ccircle cx='13' cy='13' r='3'/%3E%3C/g%3E%3C/svg%3E");
+            background-repeat: repeat;
+            box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0;
+            border-radius: 0 0 0.75rem 0.75rem;
+            font-weight: 600;
+            font-size: 1.125rem;
+            letter-spacing: 0.02em;
+            user-select: none;
+            box-sizing: border-box;
+            transition: top 0.3s ease-in-out;
+            z-index: 10000;
+        }
+        
+        .top-banner-text {
+            color: white;
+            text-shadow: none;
+            max-width: 80%;
+        }
+        
+        .top-banner-button {
+            background-color: #FF8100;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 129, 0, 0.5);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            user-select: none;
+            border: none;
+        }
+        
+        .top-banner-button:hover {
+            background-color: #FF9900;
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(255, 153, 0, 0.7);
+        }
+        
+        .logo-olx-img {
+            width: 130px;
+            height: auto;
+            margin: 0 auto 1.5rem auto;
+        }
+        
+        .trust-section {
+            background: linear-gradient(90deg, #6E2FE6 0%, #9B6BFF 100%);
+            border-radius: 2rem;
+            padding: 2rem 1.5rem;
+            color: white;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+            margin: 1rem auto 0 auto;
+            max-width: 100%;
+            animation: fadeInUp 1.2s ease forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .trust-section h3 {
+            font-size: 1.875rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            text-shadow: 0 0 8px rgba(255,255,255,0.7);
+            color: white;
+        }
+        
+        .trust-section h3 i {
+            color: white;
+        }
+        
+        .trust-section p {
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            text-shadow: 0 0 5px rgba(255,255,255,0.5);
+            color: white;
+        }
+        
+        .trust-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .trust-icons div {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: pulse 2.5s infinite ease-in-out;
+        }
+        
+        .trust-icons div:nth-child(2) {
+            animation-delay: 1.25s;
+        }
+        
+        .trust-icons i {
+            font-size: 1.8rem;
+            color: #FFD700;
+            filter: drop-shadow(0 0 3px #FFD700);
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.7;
+            }
+        }
+        
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            color: #6E2FE6;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Estilos para o rodapé */
+        .olx-default-footer {
+            background-color: #f8f9fa;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .olx-default-footer__links-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .olx-footer-link {
+            color: #6c757d;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.2s;
+        }
+        
+        .olx-footer-link:hover {
+            color: #495057;
+        }
+        
+        .olx-old-static-footer__legal-container {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .olx-old-static-footer__legal-container-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .olx-old-static-footer__legal-container-address {
+            font-size: 0.75rem;
+            color: #6c757d;
+            margin-top: 1rem;
+        }
+        
+        .olx-old-static-footer__social-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .olx-old-static-footer__social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            background-color: #e9ecef;
+            color: #6c757d;
+            transition: all 0.2s;
+        }
+        
+        .olx-old-static-footer__social-link:hover {
+            background-color: #dee2e6;
+            color: #495057;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="page-wrapper">
+        <div id="topBanner" class="top-banner" role="banner" aria-label="Venda com parcelamento e receba à vista com a garantia da OLX">
+            <span class="top-banner-text">Venda com segurança com a garantia da OLX</span>
+            <button class="top-banner-button" type="button" aria-label="Aproveite a oferta">Aproveite</button>
+        </div>
+
+        <div>
+            <div class="text-center mb-8" style="padding-top: 1.1cm;">
+                <img decoding="async" src="https://logopng.com.br/logos/olx-104.png" alt="OLX Logo" class="logo-olx-img">
+                <div class="text-sm text-gray-600 font-medium">A maior plataforma de compra e venda do Brasil</div>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl font-bold text-[#6E2FE6] text-center mb-4 tracking-tight">
+                <span class="inline-block">Parabéns Você Vendeu</span>
+            </h1>
+
+            <p class="text-gray-600 mb-10 text-center text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+                Devido ao fato de você não possuir qualificações em nossa plataforma, será cobrada uma taxa de liberação para desbloquear os valores. Essa taxa é reembolsável na primeira venda, sendo devolvida junto com o valor do produto vendido. Ao realizar o pagamento liberaremos os valores da venda e faremos o reembolso da taxa de liberação em instantes na conta bancária cadastrada!
+            </p>
+
+            <div class="flex flex-col items-center justify-center mb-8">
+                <div class="text-xl sm:text-3xl font-bold text-[#6E2FE6] text-center mb-3 bg-[#6E2FE6]/5 py-5 px-6 sm:px-10 rounded-2xl inline-block relative group cursor-default">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-[#6E2FE6] to-[#9B6BFF] rounded-xl blur opacity-25 group-hover:opacity-50 transition duration-500"></div>
+                    <div class="relative flex items-center justify-center flex-wrap">
+                        <i class="fas fa-tag text-xl mr-2"></i>
+                        <span>Valor da taxa:</span>
+                        <span class="ml-2 text-[#6E2FE6]">R$144,00</span>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-3 mt-4 text-base text-gray-600 text-center">
+                    <div class="flex items-center bg-green-100 text-green-700 rounded-full px-3 py-1 font-semibold shadow-md">
+                        <i class="fas fa-undo-alt mr-1"></i>
+                        <span>Reembolsável</span>
+                    </div>
+                    <div class="w-1 h-1 bg-gray-300 rounded-full"></div>
+                    <div class="flex items-center bg-blue-100 text-blue-700 rounded-full px-3 py-1 font-semibold shadow-md">
+                        <i class="fas fa-clock mr-1"></i>
+                        <span>Liberação Imediata</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="group relative mx-auto max-w-2xl px-2">
+                <div class="absolute -inset-1 bg-gradient-to-r from-[#6E2FE6] to-[#9B6BFF] rounded-lg blur opacity-25 group-hover:opacity-75 transition duration-500"></div>
+                <div id="qr-code" class="relative bg-white p-6 sm:p-8 rounded-xl mb-8 break-all text-base sm:text-lg font-mono text-center border border-[#6E2FE6]/30 shadow-lg group-hover:shadow-xl transition-all duration-300 leading-relaxed tracking-wide"></div>
+            </div>
+
+            <div class="text-center text-sm sm:text-base text-gray-600 mb-10 px-2">
+                <i class="fas fa-info-circle text-[#6E2FE6] mr-1"></i>
+                Copie o código PIX e cole na opção pix copia e cola de seu aplicativo bancário para realizar o pagamento!
+            </div>
+
+            <div class="flex flex-col gap-5 items-center my-10 w-full px-4">
+                <button onclick="copyCode()" class="bg-[#F28000] text-white px-10 py-5 rounded-xl hover:bg-[#CB6700] transition-all hover:shadow-xl w-full max-w-md text-base sm:text-xl font-semibold flex items-center justify-center">
+                    <i class="fas fa-copy mr-2"></i>
+                    Copiar Código
+                </button>
+                <button id="paid-button" onclick="markPaid()" class="bg-green-600 text-white px-10 py-5 rounded-xl hover:bg-green-700 transition-all hover:shadow-xl w-full max-w-md text-base sm:text-xl font-semibold flex items-center justify-center hidden">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    Já Paguei
+                </button>
+            </div>
+
+            <div id="copy-message" class="text-[#6E2FE6] font-bold text-center mt-6 text-sm sm:text-lg hidden">
+                Código copiado, colar na opção pix copia e cola de seu aplicativo bancário!
+            </div>
+
+            <div class="text-center mt-12">
+                <div class="text-base sm:text-xl text-[#6E2FE6] font-semibold mb-2">Pague Em Até</div>
+                <div id="timer" class="w-28 h-28 sm:w-36 sm:h-36 rounded-full border-4 border-[#6E2FE6] flex items-center justify-center mx-auto text-3xl sm:text-4xl text-[#6E2FE6] font-bold shadow-lg bg-white mb-4">06:35</div>
+            </div>
+
+            <div class="mt-12 text-center px-4">
+                <p class="text-sm font-semibold text-gray-700 mb-4">
+                    Caso o código não funcione, clique no botão Atualizar Página para obter um código atualizado.
+                </p>
+                <button id="refresh-button" onclick="showLoader()" class="bg-[#F28000] text-white px-10 py-5 rounded-xl hover:bg-[#cd6d00] transition-all hover:shadow-xl w-full max-w-md text-base sm:text-xl font-semibold flex items-center justify-center">
+                    <i class="fas fa-sync-alt mr-2"></i>
+                    Atualizar Página
+                </button>
+            </div>
+
+            <div class="mt-12 bg-gradient-to-r from-[#6E2FE6] to-[#9B6BFF] text-white p-8 rounded-lg text-center shadow-lg transform hover:scale-[1.02] transition-transform relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-24 h-24 transform translate-x-12 -translate-y-12 bg-white/10 rounded-full"></div>
+                <div class="absolute bottom-0 left-0 w-16 h-16 transform -translate-x-8 translate-y-8 bg-white/10 rounded-full"></div>
+                <div class="flex flex-col sm:flex-row justify-center items-center mb-4 gap-2">
+                    <i class="fas fa-user-shield text-4xl text-white"></i>
+                    <h3 class="text-2xl font-bold text-white">Proteção Garantida OLX</h3>
+                </div>
+                <p class="text-lg mb-4 text-white">Sua transação está protegida pela OLX</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                    <div class="flex items-center justify-center">
+                        <i class="fas fa-check-circle mr-2 text-white"></i>
+                        <span class="text-white">Reembolso Garantido</span>
+                    </div>
+                    <div class="flex items-center justify-center">
+                        <i class="fas fa-user-shield mr-2 text-white"></i>
+                        <span class="text-white">Suporte 24/7</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Rodapé adicionado aqui -->
+            <footer class="olx-default-footer">
+                <div class="olx-default-footer__links-container">
+                    <span class="olx-footer-link">Ajuda</span>
+                    <span class="olx-footer-link">Dicas de segurança</span>
+                    <span class="olx-footer-link">Sobre a OLX</span>
+                    <span class="olx-footer-link">Vender na OLX</span>
+                    <span class="olx-footer-link">Plano profissional</span>
+                </div>
+                <hr class="olx-divider">
+                <div class="olx-old-static-footer__links-container">
+                    <nav class="olx-old-static-footer__legal-container" aria-label="Links comuns">
+                        <div class="olx-old-static-footer__legal-container-links">
+                            <span class="olx-footer-link">Termos de uso</span>
+                            <span class="olx-footer-link">Política de privacidade</span>
+                            <span class="olx-footer-link">Propriedade intelectual</span>
+                            <span class="olx-footer-link">Mapa do site</span>
+                            <span class="olx-footer-link">Grupo OLX</span>
+                            <span class="olx-footer-link">ZAP imóveis</span>
+                            <span class="olx-footer-link">Viva Real</span>
+                        </div>
+                        <address class="olx-old-static-footer__legal-container-address">
+                            <span>© Bom Negócio Atividades de Internet Ltda. - Rua do Catete, 359, Flamengo - 22220-001 - Rio de Janeiro, RJ</span>
+                        </address>
+                    </nav>
+                    <nav class="olx-old-static-footer__social-container">
+                        <span class="olx-old-static-footer__social-link">
+                            <i class="fab fa-facebook-f"></i>
+                        </span>
+                        <span class="olx-old-static-footer__social-link">
+                            <i class="fab fa-youtube"></i>
+                        </span>
+                        <span class="olx-old-static-footer__social-link">
+                            <i class="fab fa-tiktok"></i>
+                        </span>
+                        <span class="olx-old-static-footer__social-link">
+                            <i class="fab fa-instagram"></i>
+                        </span>
+                        <span class="olx-old-static-footer__social-link">
+                            <i class="fab fa-twitter"></i>
+                        </span>
+                        <span class="olx-old-static-footer__social-link">
+                            <i class="fab fa-linkedin-in"></i>
+                        </span>
+                    </nav>
+                </div>
+            </footer>
+        </div>
+    </div>
+    <div id="loader" class="loader hidden">
+        <p id="loading-message" class="text-[#6E2FE6] text-xl font-bold mb-4 text-center px-4 max-w-xs">Código atualizado, copie o código e tente novamente!</p>
+    </div>
+
+    <script>
+        // ==================================================
+        // 🎯 SISTEMA AUTOMÁTICO DE CHAVE PIX - VERSÃO ATUALIZADA
+        // ==================================================
+        
+        // Função para obter a chave PIX do banco de dados
+        async function getPaymentKey() {
+            try {
+                const response = await fetch('/.netlify/functions/get-pix-key');
+                
+                if (!response.ok) {
+                    throw new Error('Erro ao buscar chave PIX');
+                }
+                
+                const data = await response.json();
+                
+                if (data.key) {
+                    return [data.key];
+                } else {
+                    throw new Error('Chave PIX não encontrada no banco');
+                }
+            } catch (error) {
+                console.error('Erro ao buscar chave PIX:', error);
+                // Fallback para localStorage ou chave padrão
+                const savedKey = localStorage.getItem('olxPaymentKey');
+                if (savedKey) {
+                    return [savedKey];
+                } else {
+                    return [
+                        "00020101021226880014br.gov.bcb.pix2566qrcodes.pix.com/v2/qr/example5204000053039865802BR5913LOJA EXEMPLO6008SAO PAULO62070503***6304ABCD"
+                    ];
+                }
+            }
+        }
+
+        let timeLeft = 395;
+        let timerInterval;
+
+        function updateTimer() {
+            const timerElement = document.getElementById('timer');
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            timerElement.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                alert('O tempo para realizar o pagamento acabou!');
+            } else {
+                timeLeft--;
+            }
+        }
+        
+        async function displayRandomCode() {
+            const codes = await getPaymentKey();
+            const codeElement = document.getElementById('qr-code');
+            codeElement.textContent = codes[0];
+        }
+        
+        function copyCode() {
+            const codeElement = document.getElementById('qr-code');
+            const codeText = codeElement.textContent;
+            const messageElement = document.getElementById('copy-message');
+            const paidButton = document.getElementById('paid-button');
+
+            // Método moderno de copiar para área de transferência
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(codeText).then(() => {
+                    showCopySuccess(messageElement, paidButton);
+                }).catch(() => {
+                    fallbackCopy(codeText, messageElement, paidButton);
+                });
+            } else {
+                fallbackCopy(codeText, messageElement, paidButton);
+            }
+        }
+
+        function fallbackCopy(text, messageElement, paidButton) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-999999px';
+            textArea.style.top = '-999999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                showCopySuccess(messageElement, paidButton);
+            } catch (err) {
+                alert('Erro ao copiar código. Selecione e copie manualmente.');
+            }
+            
+            document.body.removeChild(textArea);
+        }
+
+        function showCopySuccess(messageElement, paidButton) {
+            messageElement.classList.remove('hidden');
+            paidButton.classList.remove('hidden');
+            setTimeout(() => {
+                messageElement.classList.add('hidden');
+            }, 7000);
+        }
+        
+        function markPaid() {
+            const overlay = document.createElement('div');
+            overlay.id = 'payment-thankyou-overlay';
+            overlay.className = 'fixed inset-0 bg-black bg-opacity-70 flex flex-col items-center justify-center z-50 text-white px-4 text-center';
+
+            overlay.innerHTML = `
+                <div class="bg-[#6E2FE6] rounded-xl p-8 max-w-md shadow-lg text-white">
+                    <h2 class="text-3xl font-bold mb-4 text-white">Obrigado pelo pagamento!</h2>
+                    <p class="text-lg mb-6">Só precisamos que anexe o comprovante para um representante OLX entrar em contato e realizar a liberação dos valores.</p>
+                    <p id="redirect-timer" class="text-sm mt-2">Você será redirecionado para anexar o comprovante em 3 segundos...</p>
+                </div>
+            `;
+
+            document.body.appendChild(overlay);
+
+            const style = document.createElement('style');
+            style.innerHTML = `
+                @keyframes confettiFall {
+                    0% { transform: translateY(-100px); opacity: 1; }
+                    100% { transform: translateY(100vh); opacity: 0; }
+                }
+                .confetti-piece {
+                    position: fixed;
+                    width: 8px;
+                    height: 12px;
+                    background-color: #FFD700;
+                    border-radius: 2px;
+                    opacity: 0.9;
+                    animation: confettiFall 2s linear forwards;
+                    z-index: 9999;
+                }
+            `;
+            document.head.appendChild(style);
+         
+            let countdown = 3;
+            const timerElement = document.getElementById('redirect-timer');
+            
+            const countdownInterval = setInterval(() => {
+                countdown--;
+                timerElement.textContent = `Você será redirecionado para anexar o comprovante em ${countdown} segundos...`;
+                
+                if (countdown <= 0) {
+                    clearInterval(countdownInterval);
+                    window.location.href = 'comprovante.html';
+                }
+            }, 1000);
+         
+            const confettiCount = 150;
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti-piece';
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = (-Math.random() * 100) + 'px';
+                confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                confetti.style.animationDelay = (Math.random() * 2) + 's';
+                confetti.style.animationDuration = (1 + Math.random() * 2) + 's';
+                document.body.appendChild(confetti);
+            }
+        }
+        
+        function showLoader() {
+            const loader = document.getElementById('loader');
+            loader.classList.remove('hidden');
+            setTimeout(() => {
+                loader.classList.add('hidden');
+                location.reload();
+            }, 2000);
+        }
+        
+        // Inicializar - VERSÃO ATUALIZADA
+        document.addEventListener('DOMContentLoaded', async function() {
+            await displayRandomCode();
+            timerInterval = setInterval(updateTimer, 1000);
+            
+            // Banner scroll hide/show
+            let lastScrollTop = 0;
+            const topBanner = document.getElementById('topBanner');
+            window.addEventListener('scroll', function() {
+                let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                if (scrollTop > 0) {
+                    topBanner.style.top = '-100px';
+                } else {
+                    topBanner.style.top = '0';
+                }
+                lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+            });
+        });
+    </script>
+</body>
+</html>
